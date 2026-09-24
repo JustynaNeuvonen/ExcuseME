@@ -1,0 +1,10 @@
+Project description: Have a singular, interesting, well-defined purpose, able to be stated in one or two sentences. In other words, it should do one thing and do that one thing well. This purpose can be practical, whimsical, or artistic, as long as it is well-defined and interesting.
+ExuseME! Is an excuse generator for different people who are often late to work, school, meeting. It generates excuses from possible and reasonable to absolutely absurd ones, sometimes even funny. 
+
+Scope of the project: must be non-trivial. While the purpose can be whimsical or artistic, the project itself should not be a "toy" or overly simplistic.
+Mobile application for Android where user can generate exuces of different type and absurdity level. User can save favourite exuces for future, see statistisc of exuses - for whom he/she has been generating, most used subject etc. UI will be simple and minimalistic for fast use. There is a possibility that the feature of adding exuses by user will be also implemented. 
+
+Client-server architecture: a full stack description, consisting of which technologies for front-end and a back-end, project features and technical decisions.
+CQRS mobile application with React Native. Back end: relative database in docker. Swagger for testing and documentation. 
+
+The project must have a GitHub repository, and its source code must be current, maintained and public.
