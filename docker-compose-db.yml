@@ -1,0 +1,37 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: excuseme-sqlserver
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=FullStackDevelopment2026!
+      - MSSQL_PID=Developer
+    ports:
+      - "14330:1433"
+    volumes:
+      - excuseme-sqlserver-data:/var/opt/mssql
+    networks:
+      - dev-network
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: excuseme-api
+    depends_on:
+      - sqlserver
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Server=excuseme-sqlserver,1433;Database=ExcuseMeDb;User Id=sa;Password=FullStackDevelopment2026!;TrustServerCertificate=True;
+    ports:
+      - "8080:8080"
+    networks:
+      - dev-network
+
+networks:
+  dev-network:
+    driver: bridge
+
+volumes:
+  excuseme-sqlserver-data:

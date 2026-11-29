@@ -1,0 +1,37 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: excuseme-api
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=ExcuseMeDb;User Id=sa;Password=FullStackDevelopment2026!;TrustServerCertificate=True;
+    depends_on:
+      - sqlserver
+    networks:
+      - excuseme-network
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: excuseme-sqlserver
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=FullStackDevelopment2026!
+      - MSSQL_PID=Developer
+    ports:
+      - "14330:1433"
+    volumes:
+      - excuseme-sqlserver-data:/var/opt/mssql
+    networks:
+      - excuseme-network
+
+networks:
+  excuseme-network:
+    driver: bridge
+
+volumes:
+  excuseme-sqlserver-data:

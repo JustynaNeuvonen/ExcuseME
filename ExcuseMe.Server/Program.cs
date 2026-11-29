@@ -1,4 +1,7 @@
 
+using ExcuseMe.Server.Data;
+using Microsoft.EntityFrameworkCore;
+
 namespace ExcuseMe.Server
 {
     public class Program
@@ -7,7 +10,9 @@ namespace ExcuseMe.Server
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.git test commit
+            // Add services to the container.
+            builder.Services.AddDbContext<AppDbContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
