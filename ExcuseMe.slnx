@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="excuseme.client/excuseme.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="ExcuseMe.Server/ExcuseMe.Server.csproj" />
+</Solution>

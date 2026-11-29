@@ -1,0 +1,6 @@
+@ExcuseMe.Server_HostAddress = http://localhost:5123
+
+GET {{ExcuseMe.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

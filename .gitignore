@@ -1,0 +1,59 @@
+## .NET / Visual Studio
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]ld/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio cache / user files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+*.publishproj
+*.csproj.user
+*.vbproj.user
+*.fsproj.user
+
+# NuGet / build artifacts
+*.nupkg
+*.snk
+*.tlb
+*.tlog
+*.vspscc
+*.vssscc
+*.cache
+*.il
+*.dll
+*.exe
+
+## Node.js / Vite / React
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env*.local
+coverage/
+.nyc_output/
+
+## Logs & OS files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.DS_Store
+Thumbs.db
