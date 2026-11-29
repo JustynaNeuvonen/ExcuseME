@@ -7,7 +7,7 @@ namespace ExcuseMe.Server
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.gggggg
+            // Add services to the container.git test commit
 
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
