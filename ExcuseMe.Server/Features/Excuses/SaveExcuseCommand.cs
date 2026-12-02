@@ -17,6 +17,8 @@ public record SaveExcuseCommand(
 
 public class SaveExcuseCommandHandler : IRequestHandler<SaveExcuseCommand, int>
 {
+    public const int MaxSavedPerCombination = 10;
+
     private readonly AppDbContext _db;
     private readonly ICurrentUserService _currentUserService;
 
@@ -30,6 +32,18 @@ public class SaveExcuseCommandHandler : IRequestHandler<SaveExcuseCommand, int>
     {
         var userId = _currentUserService.GetCurrentUserId()
             ?? throw new InvalidOperationException("No user ID available to save the excuse.");
+
+        var currentCount = await _db.SavedExcuses
+            .AsNoTracking()
+            .CountAsync(s => s.UserId == userId
+                          && s.RecipientId == request.RecipientId
+                          && s.AbsurdityLevelId == request.AbsurdityLevelId, ct);
+
+        if (currentCount >= MaxSavedPerCombination)
+        {
+            throw new InvalidOperationException(
+                $"You can save up to {MaxSavedPerCombination} excuses per recipient and absurdity level. Delete one before saving a new excuse.");
+        }
 
         var partIds = new[] { request.Part1Id, request.Part2Id, request.Part3Id, request.Part4Id };
 
