@@ -32,7 +32,6 @@
 
   <ItemGroup>
     <Folder Include="Features\Stats\" />
-    <Folder Include="Features\Submit\" />
   </ItemGroup>
 
 </Project>
