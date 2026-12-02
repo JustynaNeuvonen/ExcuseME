@@ -30,4 +30,10 @@
     </ProjectReference>
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Features\Stats\" />
+    <Folder Include="Features\Submit\" />
+    <Folder Include="Features\Saved\" />
+  </ItemGroup>
+
 </Project>

@@ -1,5 +1,5 @@
-
 using ExcuseMe.Server.Data;
+using ExcuseMe.Server.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace ExcuseMe.Server
@@ -13,6 +13,8 @@ namespace ExcuseMe.Server
             // Add services to the container.
             builder.Services.AddDbContext<AppDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+            builder.Services.AddScoped<ICurrentUserService, DevCurrentUserService>();
 
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
